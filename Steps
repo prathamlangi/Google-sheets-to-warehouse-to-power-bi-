@@ -1,0 +1,78 @@
+STEP 1: Prepare your Google Sheet
+
+Open your Google Sheet.
+
+Go to File → Share → Publish to the web.
+
+Select the entire sheet and click Publish.
+
+Copy the public CSV link (you’ll get a link like:
+
+https://docs.google.com/spreadsheets/d/your-sheet-id/export?format=csv
+
+
+)
+
+This makes your sheet readable as a CSV from Power BI / Fabric.
+
+STEP 2: Use Microsoft Fabric (Dataflow Gen2)
+
+Microsoft Fabric’s Dataflows Gen2 lets you pull external data (like Google Sheets CSV) and store it in OneLake for Power BI to use.
+
+1. Go to Microsoft Fabric portal
+
+In the left menu → click Data Engineering or Data Factory workspace.
+
+Click + New → Dataflow Gen2.
+
+Choose Add new tables.
+
+Choose From web as your data source.
+
+Paste your Google Sheets CSV URL.
+
+Power Query Editor will open → click Transform data to verify columns and clean up.
+
+Click Save & Close → give the dataflow a name.
+
+STEP 3: Store in Lakehouse (Fabric OneLake)
+
+In the Dataflow settings → choose Output destination: Lakehouse.
+
+Pick an existing Lakehouse (or create one).
+
+Save and refresh the dataflow once manually to populate data.
+
+Now your Google Sheet data lives inside Fabric and can be connected live to Power BI.
+
+STEP 4: Build Power BI Dashboard
+
+In Power BI Desktop (or in Fabric workspace):
+
+Click Get Data → Power BI Dataflows (Gen2).
+
+Connect to your Fabric workspace and choose your dataflow.
+
+Build your visuals (charts, KPIs, etc.)
+
+Save and publish the report to the same Fabric workspace.
+
+STEP 5: Auto-refresh / Live Update
+
+Because your dataflow is based on a web URL (Google Sheet CSV), you can set up automatic refresh:
+
+In Fabric → open your Dataflow Gen2.
+
+Click Settings → Refresh schedule.
+
+Enable Automatic refresh every 15–30 minutes.
+
+💡 Live connections to Google Sheets aren’t supported directly, but with Fabric dataflows and auto-refresh you can achieve near real-time updates (every few minutes).
+
+⚡ Bonus: Direct Google Sheets API (Advanced Option)
+
+If you want true live sync (not 15–30 min delay):
+
+Use a small Python / Apps Script connector to push new data automatically into your Fabric Lakehouse or Dataverse table whenever Google Sheet changes.
+
+Or use Power Automate → trigger “When Google Sheet row is added/modified” → update Fabric dataflow.
